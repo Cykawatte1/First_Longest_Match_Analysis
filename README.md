@@ -1,8 +1,7 @@
 # FOPRA_2526_Emrich_Sinner_Zimbelmann
 
 
-- [ ] kann man das anklicken?
-
+- [ ] [Hier der Link zur TypeScript Dokumentation](https://www.typescriptlang.org/docs/)
 
 ## Getting started
 
