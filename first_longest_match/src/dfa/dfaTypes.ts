@@ -53,3 +53,4 @@ export interface FlmAnalysisResult {
     success: boolean;           // ob Analyse ohne Fehler abgeschlossen wurde
     errorMessage?: string;      // falls Fehler aufgetreten ist
 }
+
