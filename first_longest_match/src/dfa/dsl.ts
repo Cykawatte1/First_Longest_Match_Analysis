@@ -1,15 +1,30 @@
+/**
+ * Parst die benutzerdefinierte DFA-Sprache (DSL) aus Textform.
+ * Ergebnis: vollständig aufgebaute DFA-Definition + Fehlermeldungen.
+ *
+ * Die DSL erlaubt:
+ * Alphabet: a,b,c,..
+ * states: 1,2,3,..
+ * start: 1
+ * accepting: 2(S1:1),3(S2:2),..
+ * transition: 1 a -> 2 ,..
+ */
+
 import type {DfaDefinition, StateId, TokenId, AnalysisTriple, TokenInstance} from './dfaTypes';
 
+// Fehler während DSL-Parsing
 export interface DslParseError {
     line: number;
     column: number;
     message: string;
 }
+// Rückgabeformat des Parsers
 export interface ParsedDfa {
     dfa: DfaDefinition;
     errors: DslParseError[];
 }
 
+// Entfernt leere Zeilen und Kommentarzeillen
 function preprocessLines(text: string): { line: string; lineNo: number }[] {
     return text
         .split(/\r?\n/)
@@ -17,6 +32,7 @@ function preprocessLines(text: string): { line: string; lineNo: number }[] {
         .filter(({ line }) => line.length > 0 && !line.startsWith('#'));
 }
 
+// Hauptfunktion: Parsen der DSL -> Erzeugung des DFA
 export function parseDslToDfa(input: string): ParsedDfa {
     const lines = preprocessLines(input);
 
@@ -28,11 +44,15 @@ export function parseDslToDfa(input: string): ParsedDfa {
     const transitions: Record<StateId, Record<string, StateId>> = {};
     const errors: DslParseError[] = [];
 
+    // Hilfsfunktion für Fehler
     function addError(lineNo: number, column: number, message: string) {
         errors.push({ line: lineNo, column, message });
     }
 
+    // Zeilen sequenziell lesen
     for (const { line, lineNo } of lines) {
+
+        // alphabet
         if (line.startsWith('alphabet:')) {
             const rest = line.substring('alphabet:'.length).trim();
             if (!rest) {
@@ -46,6 +66,8 @@ export function parseDslToDfa(input: string): ParsedDfa {
                     alphabet.add(sym);
                 }
             }
+
+        // states
         } else if (line.startsWith('states:')) {
             const rest = line.substring('states:'.length).trim();
             for (const s of rest.split(',').map(s => s.trim())) {
@@ -53,6 +75,8 @@ export function parseDslToDfa(input: string): ParsedDfa {
                 states.add(s);
                 transitions[s] = transitions[s] || {};
             }
+
+        // start
         } else if (line.startsWith('start:')) {
             const rest = line.substring('start:'.length).trim();
             if (!rest) {
@@ -62,11 +86,14 @@ export function parseDslToDfa(input: string): ParsedDfa {
                 states.add(rest);
                 transitions[rest] = transitions[rest] || {};
             }
+
+        // accepting
         } else if (line.startsWith('accepting:')) {
             const rest = line.substring('accepting:'.length).trim();
             if (!rest) continue;
             const parts = rest.split(',').map(s => s.trim());
             for (const part of parts) {
+                // Regex für: Zustand(TokenId:Priorität)
                 const m = /^([A-Za-z0-9_]+)\((S[0-9]+):([0-9]+)\)$/.exec(part);
                 if (!m) {
                     addError(lineNo, line.indexOf(part) + 1, 'accepting entry must be of form state(Si:priority)');
@@ -79,6 +106,8 @@ export function parseDslToDfa(input: string): ParsedDfa {
                 acceptingStates.add(state);
                 finalTokens[state] = { tokenId: tokenId as TokenId, priority };
             }
+
+        // transition
         } else if (line.startsWith('transition ')) {
             const m = /^transition\s+(\S+)\s+(\S+)\s*->\s*(\S+)$/.exec(line);
             if (!m) {
@@ -103,10 +132,12 @@ export function parseDslToDfa(input: string): ParsedDfa {
         }
     }
 
+    // Fehler, falls start fehlt
     if (!startState) {
         addError(1, 1, 'No start state defined (start: <state>)');
     }
 
+    // Alphabet-Komplettheit erzwingen
     const alphabetArr = Array.from(alphabet);
     for (const s of states) {
         transitions[s] = transitions[s] || {};
@@ -121,6 +152,7 @@ export function parseDslToDfa(input: string): ParsedDfa {
         }
     }
 
+    // Finale DFA-Struktur bauen
     const dfa: DfaDefinition = {
         states: Array.from(states),
         alphabet: alphabetArr,
@@ -133,6 +165,7 @@ export function parseDslToDfa(input: string): ParsedDfa {
     return { dfa, errors };
 }
 
+// Export als JSON: Tripel + Tokens. NOTE: Das können wir wegmachen wenn wir keine JSON Exporte wollen
 export function exportAnalysisAsJson(triples: AnalysisTriple[], tokens: TokenInstance[]): string {
     return JSON.stringify(
         {
@@ -150,6 +183,7 @@ export function exportAnalysisAsJson(triples: AnalysisTriple[], tokens: TokenIns
     );
 }
 
+// Export Tokens in DSL-ähnlicher Darstellung
 export function exportTokensAsDsl(tokens: TokenInstance[]): string {
     const lines: string[] = [];
     lines.push('tokens:');
