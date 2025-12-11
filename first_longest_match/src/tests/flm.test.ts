@@ -7,7 +7,6 @@ type TokenId = string;
 
 /**
  * Hilfsfunktion: baut ein minimales DfaDefinition-Objekt.
- * Wir stellen nur die in flm.ts verwendeten Felder bereit.
  */
 function makeDfa(def: {
     states: StateId[];
