@@ -1,5 +1,4 @@
 //import { useState } from 'react'
-import './App.css'
 import Canvas from './Canvas.tsx'
 import TriplesTokens from './TriplesTokens.tsx'
 import ControlBar from "./ControlBar.tsx";

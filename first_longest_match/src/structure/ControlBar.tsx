@@ -1,4 +1,7 @@
+import { eAEFSplitter } from './ControlBar'
+
 export default function ControlBar() {
+
     return(
         <>
             <div className={"quarter-3"}>
@@ -7,7 +10,7 @@ export default function ControlBar() {
                 </label>
                 <div className={"control-panel"}>
                     <div className={"buttons"}>
-                        <button>Play</button>
+                        <button onClick={eAEFSplitter}>Play</button>
                         <button>Back</button>
                         <button>Beginning</button>
                         <button>End</button>
@@ -17,7 +20,7 @@ export default function ControlBar() {
                         <button>Export DSL</button>
                         <button>Export JSON</button>
                     </div>
-                    <textarea rows={17} cols={5} placeholder={"DSL eingeben..."}></textarea>
+                    <textarea rows={17} cols={5} placeholder={"DSL eingeben..."} id={"dsl-textarea"}></textarea>
                     <div className={"legende"}>
                         <h2>Legende:</h2>
                         <ul>
