@@ -1,11 +1,10 @@
 import { processInput } from "../logik/dsl/DSL";
-//beachte auch hier müsste DfaDefinition importiert werden
 
 describe("testing DSL function", () => {
     //test case 1:
 
-    //Automat der 0^n0^m erkennt
-    const firstAutomatonInput : string = ".s0 -0> s0 -1> (s1) -1> s1 -0> s0;";
+    //Automat der 0^n1^m erkennt
+    const firstAutomatonInput : string = ".s0 -0> s0 -1> (s1) -1> s1 -0> s2 -0> -1> s2;";
     //Automat der a*b* erkennt
     const secondAutomatonInput : string = ".s0 -a> -b> (s0);";
 
@@ -16,7 +15,7 @@ describe("testing DSL function", () => {
         const firstAutomatonStates : Set<string> = new Set(firstAutomaton.states);
         const secondAutomatonStates : Set<string> = new Set(secondAutomaton.states);
 
-        const correctFirstAutomatonStates : Set<string> = new Set(["s0", "s1"]);
+        const correctFirstAutomatonStates : Set<string> = new Set(["s0", "s1", "s2"]);
         const correctSecondAutomatonStates : Set<string> = new Set(["s0"]);
 
         expect(firstAutomatonStates).toEqual(correctFirstAutomatonStates);
@@ -57,8 +56,10 @@ describe("testing DSL function", () => {
 
         expect(firstAutomatonTransitions["s0"]["0"]).toEqual("s0");
         expect(firstAutomatonTransitions["s0"]["1"]).toEqual("s1");
-        expect(firstAutomatonTransitions["s1"]["0"]).toEqual("s0");
+        expect(firstAutomatonTransitions["s1"]["0"]).toEqual("s2");
         expect(firstAutomatonTransitions["s1"]["1"]).toEqual("s1");
+        expect(firstAutomatonTransitions["s2"]["0"]).toEqual("s2");
+        expect(firstAutomatonTransitions["s2"]["1"]).toEqual("s2");
 
         expect(secondAutomatonTransitions["s0"]["a"]).toEqual("s0");
         expect(secondAutomatonTransitions["s0"]["b"]).toEqual("s0");

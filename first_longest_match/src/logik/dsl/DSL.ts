@@ -1,32 +1,34 @@
 //imports build method from automata-golf
 import { build } from "fsm";
+import type { DfaDefinition, StateId } from "../../dfa/dfaTypes.ts";
 
 // Methode processInput verarbeitet einen gültigen DSL-String zu einem Format, dass dem Interface DfaDefinition genügt.
 // Hinzu wird noch der dazugehörige automata-golf Automat im Objekt referenziert, was später nützlich wird, falls die
 // die DSL Eingabe möglicherweise rekonstruiert werden muss.
-export function processInput(input : string) {
+
+//Notiz: Finalzustände der einzelnen DFA's aus denen sich der Produktautomat zusammensetzt müssen noch bei der Übersetzung beachtet werden
+export function processInput(input : string) : DfaDefinition {
     const { machine } = build(input);
-    const allStates : Set<string> = new Set;
+    const allStates : Set<StateId> = new Set;
     const allLetters : Set<string> = new Set;
 
-    const startingState : string = machine.state;
+    const startingState : StateId = machine.state;
     allStates.add(startingState);
 
-    const acceptors: string[] = [];
+    const acceptors: StateId[] = [];
     for (const state of machine.acceptStates) {
         allStates.add(state);
         acceptors.push(state);
     }
-    //src: "this.state = 's1';\nthis.input.shift();\n"
-    const dfaTransitions: Record<string, Record<string, string>> = {};
+    const dfaTransitions: Record<StateId, Record<string, StateId>> = {};
     const golfTransitions = Object.entries(machine.transitions);
-    //golf transitions hat objekte dieser art: [ state, [ fn, filter ] ], wobei filter = [ curState, input, ... ]
-    //und fn {..., src: "...", } mit src der relevante string für nextState
+    //golf transitions hat objekte dieser art: [ state, [ fn, filter ] ]
+    //und fn ==  {..., src: "...", } mit src der relevante string für nextState
         for (const entry of golfTransitions) {
             if (Array.isArray(entry[1])) {
 
                 allStates.add(entry[0]);
-                const stateTransitions : Record<string, string> = {};
+                const stateTransitions : Record<string, StateId> = {};
 
                 for (const transition of entry[1]) {
                     //später string mit StateId ersetzen
@@ -42,18 +44,17 @@ export function processInput(input : string) {
                     stateTransitions[filter.input] = processedNextState[1];
                 }
 
-                //push Record for dependent state (entry[0])
                 dfaTransitions[entry[0]] = stateTransitions;
             }
         }
     //automaton später mit interface DfaDefinition deklarieren
-    const automaton = {
+    const automaton : DfaDefinition = {
         states : Array.from(allStates),
         alphabet : Array.from(allLetters),
         transitions : dfaTransitions,
         startState : startingState,
         acceptingStates : acceptors,
-        finalTokens : [], //vorübergehend never array da noch nicht nötig
+        finalTokens : {}, //später bei übersetzung noch beachten
         golfAutomataMachine : machine
     }
 
