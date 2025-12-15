@@ -5,7 +5,7 @@ export interface dslElement {
     name: string | null,
     regex: string | null,
     dslSyntax: string[],
-    finals: string[]
+    finals: string[][] //Schreibweise string[][] sagt, finals ist ein Array, in dem String Arrays gespeichert werden sollen
 }
 
 export function eAEFSplitter() {
@@ -32,21 +32,23 @@ export function eAEFSplitter() {
 
         match = line.match(nameRegex);
         if (match) {
-            result.name = match[1];
+            //replaceAll() Methode um die Anführungszeichen ganz vorne und hinten rauszusortieren
+            result.name = match[1].replaceAll(/"/g, "");
             continue;
         }
         match = line.match(regexRegex);
         if (match) {
-            result.regex = match[1];
+            result.regex = match[1].replaceAll(/"/g, "");
             continue;
         }
         match = line.match(finalRegex);
         if (match) {
-            result.finals.push(match[1].trim());
+            const finals : string[] = match[1].replace(/^"|"$/g, "").split(/""|"\s+"/);
+            result.finals.push(finals);
             continue;
         }
         if (!line.startsWith('#')) {
-            result.dslSyntax.push(line);
+            result.dslSyntax.push(line.replaceAll(/"/g, ""));
             continue;
         }
     }
