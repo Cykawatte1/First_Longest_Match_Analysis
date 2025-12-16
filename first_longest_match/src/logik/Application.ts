@@ -1,6 +1,7 @@
 import type {AnalysisTriple, DfaDefinition, FlmAnalysisResult} from "../dfa/dfaTypes.ts";
-import { runFlmAnalysis} from "../dfa/flm.ts";
-import { processEAEF} from "./dsl/DSL.ts";
+import { runFlmAnalysis } from "../dfa/flm.ts";
+import { processEAEF } from "./dsl/DSL.ts";
+import type { dslElement } from "../structure/ControlBar.ts"
 
 
 type application = {
@@ -10,13 +11,6 @@ type application = {
         guiStack : AnalysisTriple[]
     futureStack : AnalysisTriple[]
 };
-
-export interface dslElement {
-    name: string | null,
-    regex: string | null,
-    dslSyntax: string[],
-    finals: string[][] //[0] == acc. state, [1] == name automaton, [2] == regex
-}
 
 const instance : application = {
     input : null,
@@ -29,10 +23,9 @@ const instance : application = {
 export function setDSLElement(dslElement : dslElement) : void {
     instance.input = dslElement;
 }
-export function translateDFA(input : dslElement) : void {
-    instance.dfa = processEAEF(input);
+export function translateDFA() : void {
+    instance.dfa = processEAEF(instance.input as dslElement);
 }
 export function runFLM(input : string) : void {
-    //runFLM hat wird nicht aufgerufen falls null in instance sitzt
     instance.result = runFlmAnalysis(instance.dfa as DfaDefinition, input);
 }

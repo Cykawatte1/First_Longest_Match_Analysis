@@ -1,7 +1,7 @@
 //imports build method from automata-golf
 import { build } from "fsm";
-import type {DfaDefinition, StateId, TokenId} from "../../dfa/dfaTypes.ts";
-import type { dslElement } from "../Application.ts";
+import type { DfaDefinition, StateId, TokenId } from "../../dfa/dfaTypes.ts";
+import type { dslElement } from "../../structure/ControlBar.ts";
 
 export function processEAEF(input : dslElement): DfaDefinition {
     const inputDSLArr : string[] = input.dslSyntax;
