@@ -1,13 +1,38 @@
 //imports build method from automata-golf
 import { build } from "fsm";
-import type { DfaDefinition, StateId } from "../../dfa/dfaTypes.ts";
+import type {DfaDefinition, StateId, TokenId} from "../../dfa/dfaTypes.ts";
+import type { dslElement } from "../Application.ts";
 
-// Methode processInput verarbeitet einen gültigen DSL-String zu einem Format, dass dem Interface DfaDefinition genügt.
-// Hinzu wird noch der dazugehörige automata-golf Automat im Objekt referenziert, was später nützlich wird, falls die
-// die DSL Eingabe möglicherweise rekonstruiert werden muss.
+export function processEAEF(input : dslElement): DfaDefinition {
+    const inputDSLArr : string[] = input.dslSyntax;
+    let dfa : DfaDefinition;
+    let dslString : string = "";
 
-//Notiz: Finalzustände der einzelnen DFA's aus denen sich der Produktautomat zusammensetzt müssen noch bei der Übersetzung beachtet werden
-export function processInput(input : string) : DfaDefinition {
+    for (const s of inputDSLArr) {
+        dslString = dslString + s;
+    }
+
+    dfa = processDSL(dslString); //ESLint spinnt hier
+
+    const finalsArr : string[][] = input.finals;
+    const regexes : string[] = Array.from(new Set(finalsArr.map(x => x[2]))); //angenommen erhält interne ordnung
+    const finalTokens : Record<StateId, { tokenId: TokenId; priority: number }> = {};
+
+    for (const finalInput of finalsArr) { //priorität ist höher, je höher der final eintrag ist.
+        for (let i = 0; i < regexes.length; i++) { //erstes vorkommen eines regexes gibt ordnung an
+            if (finalInput[2] === regexes[i]) {
+                const state : string = finalInput[0];
+                finalTokens[state] = {tokenId : regexes[i] as TokenId, priority : i + 1};
+                break;
+            }
+        }
+    }
+
+    dfa.finalTokens = finalTokens;
+
+    return dfa;
+}
+export function processDSL(input : string) : DfaDefinition {
     const { machine } = build(input);
     const allStates : Set<StateId> = new Set;
     const allLetters : Set<string> = new Set;

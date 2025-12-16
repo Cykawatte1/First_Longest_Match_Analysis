@@ -24,7 +24,7 @@ export interface DfaDefinition {
     startState: StateId;
     acceptingStates: StateId[];
     finalTokens: Record<StateId, { tokenId: TokenId; priority: number } | undefined>; // Jeder akzeptierende Zustand kann (muss aber nicht) ein Token erzeugen. priority ist relevant, wenn mehrere Finalzustände konkurrieren.
-    golfAutomataMachine? : any //nachträglich hinzugefügt um über den Rückverweis zu verfügen
+    golfAutomataMachine? : any //nachträglich hinzugefügt um über den Rückverweis zum golf-Autom. zu verfügen
     // möglicherweise konkreten Typen erforschen in automata-golf
 }
 
