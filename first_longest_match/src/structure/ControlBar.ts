@@ -1,0 +1,58 @@
+import './ControlBar.ts';
+import { eAEFDowncast } from "../controller/ControlbarController.ts";
+
+export interface dslElement {
+    name: string | null,
+    regex: string | null,
+    dslSyntax: string[],
+    finals: string[][] //Schreibweise string[][] sagt, finals ist ein Array, in dem String Arrays gespeichert werden sollen
+}
+
+export function eAEFSplitter() {
+    const dslElement = document.getElementById("dsl-textarea") as HTMLTextAreaElement;
+    const dsl : string = dslElement.value;
+
+    //Erstellung eines string[] wo alle lines die nicht leer sind drinne gespeichert sind
+    const lines : string[] = dsl.split('\n').map(line => line.trim()).filter(line => line.length > 0);
+
+    const result : dslElement = {
+        name : null,
+        regex : null,
+        dslSyntax : [],
+        finals : [],
+    };
+
+    // Regex um die Tags ausfindig zu machen
+    const nameRegex = /#\s*@NAME\s+(.*)/;
+    const regexRegex = /#\s*@REGEX\s+(.*)/;
+    const finalRegex = /#\s*@FINAL\s+(.*)/;
+
+    for (const line of lines) {
+        let match;
+
+        match = line.match(nameRegex);
+        if (match) {
+            //replaceAll() Methode um die Anführungszeichen ganz vorne und hinten rauszusortieren
+            result.name = match[1].replaceAll(/"/g, "");
+            continue;
+        }
+        match = line.match(regexRegex);
+        if (match) {
+            result.regex = match[1].replaceAll(/"/g, "");
+            continue;
+        }
+        match = line.match(finalRegex);
+        if (match) {
+            const finals : string[] = match[1].replace(/^"|"$/g, "").split(/""|"\s+"/);
+            result.finals.push(finals);
+            continue;
+        }
+        if (!line.startsWith('#')) {
+            result.dslSyntax.push(line.replaceAll(/"/g, ""));
+            continue;
+        }
+    }
+    eAEFDowncast(result);
+}
+
+

@@ -1,7 +1,5 @@
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
 
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
@@ -13,56 +11,57 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
-  margin: 0;
+.main {
+  height: 100vh;
   display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  flex-wrap: wrap;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+.quarter-1 {
+  width: 80vw;
+  min-height: 60vh;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+.quarter-2 {
+  width: 19vw;
+  max-height: 30vh;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+.quarter-3 {
+  width: 80vw;
+}
+
+.quarter-4 {
+  width: 19vw;
+  position: absolute;
+  top: 31vh;
+  left: 80.5vw;
+}
+
+.control-panel {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.control-panel .buttons {
+  width: 100%;
+}
+
+.control-panel .buttons button {
+  width: 90px;
+}
+
+.control-panel textarea {
+  width: 52%;
+  margin-right: 5%;
+  resize: none;
+}
+
+.control-panel .legende {
+  width: 3%;
+}
+
+.console-log textarea {
+  width: 95%;
+  resize: none;
 }

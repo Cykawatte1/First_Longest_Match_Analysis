@@ -1,0 +1,36 @@
+import { eAEFSplitter } from './ControlBar'
+
+export default function ControlBar() {
+
+    return(
+        <>
+            <div className={"quarter-3"}>
+                <label>
+                    <h1>Control Panel:</h1>
+                </label>
+                <div className={"control-panel"}>
+                    <div className={"buttons"}>
+                        <button onClick={eAEFSplitter}>Play</button>
+                        <button>Back</button>
+                        <button>Beginning</button>
+                        <button>End</button>
+                        <button>Auto-Play</button>
+                        <button>Reset</button>
+                        <button>Import</button>
+                        <button>Export DSL</button>
+                        <button>Export JSON</button>
+                    </div>
+                    <textarea rows={17} cols={5} placeholder={"DSL eingeben..."} id={"dsl-textarea"}></textarea>
+                    <div className={"legende"}>
+                        <h2>Legende:</h2>
+                        <ul>
+                            <li>Beispiel 1</li>
+                            <li>Beispiel 2</li>
+                            <li>Beispiel 3</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </>
+    )
+}
