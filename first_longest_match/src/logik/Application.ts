@@ -37,4 +37,7 @@ export function runFLM(input : string) : void {
     instance.guiStack = [];
     instance.futureStack = [];
     //on hold während analysis triples überprüft werden
+    //idee prinzipielle funktion muss eingeführt werden um passende analysis triple an
+    //oberflächendarstellung anzupassen
+    //funktion in controller stecken?
 }
