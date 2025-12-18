@@ -6,9 +6,9 @@ import type { dslElement } from "../structure/ControlBar.ts"
 
 type application = {
     input : dslElement | null,
-        dfa : DfaDefinition | null,
-        result : FlmAnalysisResult | null,
-        guiStack : AnalysisTriple[]
+    dfa : DfaDefinition | null,
+    result : FlmAnalysisResult | null,
+    guiStack : AnalysisTriple[]
     futureStack : AnalysisTriple[]
 };
 
@@ -24,8 +24,17 @@ export function setDSLElement(dslElement : dslElement) : void {
     instance.input = dslElement;
 }
 export function translateDFA() : void {
-    instance.dfa = processEAEF(instance.input as dslElement);
+    if (instance.input === null) {
+        throw new Error("Input is required");
+    }
+    instance.dfa = processEAEF(instance.input);
 }
 export function runFLM(input : string) : void {
-    instance.result = runFlmAnalysis(instance.dfa as DfaDefinition, input);
+    if (instance.dfa === null) {
+        throw new Error("Dfa is required");
+    }
+    instance.result = runFlmAnalysis(instance.dfa, input);
+    instance.guiStack = [];
+    instance.futureStack = [];
+    //on hold während analysis triples überprüft werden
 }

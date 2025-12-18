@@ -1,6 +1,6 @@
 import "../structure/ControlBar.ts";
 import type {dslElement} from "../structure/ControlBar.ts";
-import {setDSLElement, translateDFA } from "../logik/Application.ts";
+import {runFLM, setDSLElement, translateDFA} from "../logik/Application.ts";
 
 //Funktion um die eAEF DSL an die Logik zu senden
 //Eingabe: Die DSL aufgeteilt in ihre einzelteile als Array
@@ -8,5 +8,9 @@ import {setDSLElement, translateDFA } from "../logik/Application.ts";
 export function eAEFDowncast(dsl : dslElement) : void {
     setDSLElement(dsl);
     translateDFA();
+}
+
+export function flmAnalysis(input : string) : void {
+    runFLM(input);
 }
 
