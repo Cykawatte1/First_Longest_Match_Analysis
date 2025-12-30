@@ -47,9 +47,7 @@ export function runFLM(input : string) : void {
 
     instance.guiStack.push(guiTriples[0]);
 
-    for (let i = 1; i < guiTriples.length; i++) {
-        instance.futureStack.push(guiTriples[i]);
-    }
+    instance.futureStack = guiTriples.slice(1).reverse();
 }
 
 export function translateFLMAnalysis(input : FlmAnalysisResult, wordInput : string) : GuiTriple[] {
