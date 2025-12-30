@@ -3,6 +3,10 @@ import { build } from "fsm";
 import type { DfaDefinition, StateId, TokenId } from "../../dfa/dfaTypes.ts";
 import type { dslElement } from "../../structure/ControlBar.ts";
 
+/**
+ * Method processes the whole eAEF input and gives back a correct DFA representation.
+ * @param input dslElement
+ */
 export function processEAEF(input : dslElement): DfaDefinition {
     const inputDSLArr : string[] = input.dslSyntax;
     let dfa : DfaDefinition;
@@ -22,7 +26,8 @@ export function processEAEF(input : dslElement): DfaDefinition {
         for (let i = 0; i < regexes.length; i++) { //erstes vorkommen eines regexes gibt ordnung an
             if (finalInput[2] === regexes[i]) {
                 const state : string = finalInput[0];
-                finalTokens[state] = {tokenId : regexes[i] as TokenId, priority : i + 1};
+                //bemerke, 2ter eintrag wird für TokenId verwendet von einer FINAL zeile
+                finalTokens[state] = {tokenId : finalInput[1] as TokenId, priority : i + 1};
                 break;
             }
         }
@@ -32,6 +37,14 @@ export function processEAEF(input : dslElement): DfaDefinition {
 
     return dfa;
 }
+
+/**
+ * Method process the automata-golf syntax in the eAEF and converts it into internal DFA representation
+ * without the processed final Tokens.
+ * NOTE: Processes not only DFA correct input, but also stack automata as defined in
+ * automata-golf.
+ * @param input automata-golf correct syntax string
+ */
 export function processDSL(input : string) : DfaDefinition {
     const { machine } = build(input);
     const allStates : Set<StateId> = new Set;
