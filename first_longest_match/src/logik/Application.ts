@@ -3,6 +3,32 @@ import { runFlmAnalysis } from "../dfa/flm.ts";
 import { processEAEF } from "./dsl/DSL.ts";
 import type { dslElement } from "../structure/ControlBar.ts"
 
+// Logging System
+type LogCallback = (message: string) => void;
+const logListeners: LogCallback[] = [];
+
+/**
+ * Meldet einen Listener an, der bei jedem neuen Log-Eintrag aufgerufen wird.
+ * Gibt eine Funktion zum Abmelden zurück (Cleanup).
+ */
+export function subscribeToLogs(callback: LogCallback): () => void {
+    logListeners.push(callback);
+    return () => {
+        const index = logListeners.indexOf(callback);
+        if (index > -1) logListeners.splice(index, 1);
+    };
+}
+
+/**
+ * Sendet eine Nachricht an alle angemeldeten Listener (z.B. die Konsole).
+ */
+export function logToConsole(message: string) {
+    const timestamp = new Date().toLocaleTimeString();
+    const formattedMessage = `[${timestamp}] ${message}`;
+    logListeners.forEach(cb => cb(formattedMessage));
+}
+
+
 export type GuiTriple = {
     mode : string,
     readingTape : string,
@@ -28,29 +54,55 @@ const instance : Application = {
 
 export function setDSLElement(dslElement : dslElement) : void {
     instance.input = dslElement;
+    logToConsole("DSL Input received"); // Info log
 }
+
 export function translateDFA() : void {
     if (instance.input === null) {
-        throw new Error("Input is required");
+        logToConsole("ERROR: Input is required but was null.");
+        return; // Statt Error werfen, loggen und abbrechen (SRS Req 32, 57)
     }
-    instance.dfa = processEAEF(instance.input);
+
+    // Try-Catch Block um Syntaxfehler der DSL abzufangen (SRS Req 31)
+    try {
+        instance.dfa = processEAEF(instance.input);
+        logToConsole(`DFA imported successfully. Start state: ${instance.dfa.startState}`);
+    } catch (e: any) {
+        logToConsole(`DSL SYNTAX ERROR: ${e.message}`);
+        instance.dfa = null;
+    }
 }
+
 export function runFLM(input : string) : void {
     if (instance.dfa === null) {
-        throw new Error("Dfa is required");
+        logToConsole("ERROR: No valid DFA loaded.");
+        return;
     }
+    logToConsole(`Starting FLM analysis for input: "${input}"`);
+
     instance.result = runFlmAnalysis(instance.dfa, input);
+
+    // Prüfung auf Fehler im Resultat (z.B. leeres Wort, lexerr)
+    if (!instance.result.success) {
+        logToConsole(`ANALYSIS FAILED: ${instance.result.errorMessage}`);
+    } else {
+        logToConsole("Analysis finished successfully.");
+    }
+
     instance.guiStack = [];
     instance.futureStack = [];
 
     const guiTriples : GuiTriple[] = translateFLMAnalysis(instance.result, input);
 
-    instance.guiStack.push(guiTriples[0]);
-
-    instance.futureStack = guiTriples.slice(1).reverse();
+    if(guiTriples.length > 0) {
+        instance.guiStack.push(guiTriples[0]);
+        instance.futureStack = guiTriples.slice(1).reverse();
+    }
 }
 
 export function translateFLMAnalysis(input : FlmAnalysisResult, wordInput : string) : GuiTriple[] {
+    if(!input.triples || input.triples.length === 0) return [];
+
     let curOutput : string = "";
     let curTrailingInput : string = "";
 
