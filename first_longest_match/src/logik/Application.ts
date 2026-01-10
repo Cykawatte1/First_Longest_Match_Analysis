@@ -44,6 +44,8 @@ type Application = {
     futureStack : GuiTriple[]
 };
 
+
+
 const instance : Application = {
     input : null,
     dfa : null,
@@ -194,4 +196,40 @@ export function translateFLMAnalysis(input : FlmAnalysisResult, wordInput : stri
         }
     }
     return shownTriples;
+}
+
+export function moveApplicationForward() : void {
+    if (instance.futureStack.length === 0) {
+        logToConsole("ERROR: No more Triples left, automata is already done.");
+    } else {
+        instance.guiStack.push(instance.futureStack.pop() as GuiTriple)
+    }
+}
+
+export function moveApplicationBackwards() : void {} {
+    if (instance.guiStack.length <= 1) {
+        logToConsole("ERROR: Always have atleast one Triple in automata.")
+    } else {
+        instance.futureStack.push(instance.guiStack.pop() as GuiTriple)
+    }
+}
+
+export function getApplicationGuiTriples() : GuiTriple[] {
+    return instance.guiStack;
+}
+
+export function getApplicationFutureTriples() : GuiTriple[] {
+    return instance.futureStack;
+}
+
+export function getApplicationAutomata() : DfaDefinition {
+    return instance.dfa as DfaDefinition;
+}
+
+export function applicationReset() : void {
+    instance.input = null;
+    instance.dfa = null;
+    instance.result = null;
+    instance.guiStack = [];
+    instance.futureStack =[];
 }
