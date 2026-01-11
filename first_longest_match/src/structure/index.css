@@ -65,3 +65,14 @@
   width: 95%;
   resize: none;
 }
+
+/* Macht die Icons in den Controls sichtbar */
+.react-flow__controls button svg {
+  fill: #333 !important; /* Dunkle Icons für hellen Button-Hintergrund */
+}
+
+/* Optional: Falls du die Buttons selbst dunkel haben willst */
+.react-flow__controls button {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #eee !important;
+}

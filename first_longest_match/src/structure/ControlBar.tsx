@@ -6,7 +6,7 @@ export default function ControlBar() {
         <>
             <div className={"quarter-3"}>
                 <label>
-                    <h1>Control Panel:</h1>
+                    <h1>&nbsp;</h1> {/*<h1>Control Panel:</h1>*/}
                 </label>
                 <div className={"control-panel"}>
                     <div className={"buttons"}>
