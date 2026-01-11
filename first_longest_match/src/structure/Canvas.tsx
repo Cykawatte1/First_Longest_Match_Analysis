@@ -79,6 +79,8 @@ export default function Canvas() {
         [],
     );
 
+
+
     return (
         <div className="quarter-1">
             <label>

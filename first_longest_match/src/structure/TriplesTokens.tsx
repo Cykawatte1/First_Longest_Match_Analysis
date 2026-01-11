@@ -1,4 +1,11 @@
-export default function TriplesTokens() {
+import type {GuiTriple} from "../logik/Application.ts";
+
+interface TriplesTokensProps {
+    tableData : GuiTriple[];
+}
+
+export default function TriplesTokens({tableData} : TriplesTokensProps) {
+
     return(
         <>
             <div className={"quarter-2"}>
@@ -17,27 +24,15 @@ export default function TriplesTokens() {
                         </tr>
                         </thead>
                         <tbody>
-                        <tr>
-                            <th scope={"row"}>1</th>
-                            <td>q0</td>
-                            <td>a</td>
-                            <td>q1</td>
-                            <td>??</td>
-                        </tr>
-                        <tr>
-                            <th scope={"row"}>2</th>
-                            <td>q1</td>
-                            <td>a</td>
-                            <td>q3</td>
-                            <td>??</td>
-                        </tr>
-                        <tr>
-                            <th scope={"row"}>3</th>
-                            <td>q3</td>
-                            <td>a</td>
-                            <td>q3</td>
-                            <td>??</td>
-                        </tr>
+                            {tableData.map((row : GuiTriple, index : number) => (
+                                <tr>
+                                    <th scope={"row"}>{index++}</th>
+                                    <td>{row.mode}</td>
+                                    <td>{row.readingTape}</td>
+                                    <td>{row.output}</td>
+                                    <td>{row.rule}</td>
+                                </tr>
+                            ))}
                         </tbody>
                     </table>
                 </div>

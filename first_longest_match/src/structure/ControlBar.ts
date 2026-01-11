@@ -8,7 +8,7 @@ export interface dslElement {
     finals: string[][] //Schreibweise string[][] sagt, finals ist ein Array, in dem String Arrays gespeichert werden sollen
 }
 
-export function eAEFSplitter() {
+export function eAEFSplitter() : void {
     const dslElement = document.getElementById("dsl-textarea") as HTMLTextAreaElement;
     const dsl : string = dslElement.value;
 

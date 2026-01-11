@@ -26,7 +26,14 @@ export function flmAnalysis(input : string) : void {
 //nochmal getTriples zum update aufzurufen, da man auf das selbe (nun geupdatete)
 //Array zeigt ala Java
 export function getTriples() : GuiTriple[] {
-    return getApplicationGuiTriples();
+    // return getApplicationGuiTriples();
+    const guiTriplesBeispiel : GuiTriple[] = [
+        { mode: "q0", readingTape: "1", output: "q1", rule: "Rule1" },
+        { mode: "q0", readingTape: "0", output: "q0", rule: "Rule2" },
+        { mode: "q1", readingTape: "1", output: "q1", rule: "Rule3" },
+        { mode: "q1", readingTape: "0", output: "q0", rule: "Rule4" },
+    ];
+    return guiTriplesBeispiel;
 }
 
 export function getBacktrackAutomata() : DfaDefinition {
