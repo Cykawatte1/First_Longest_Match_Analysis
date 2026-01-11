@@ -10,5 +10,5 @@ export function useTable() {
         setRows(newTriples);
     }
 
-    return [rows, fillRows];
+    return [rows, fillRows] as const;
 }

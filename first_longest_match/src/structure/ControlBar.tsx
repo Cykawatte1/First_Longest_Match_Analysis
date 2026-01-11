@@ -1,11 +1,12 @@
 import { eAEFSplitter } from './ControlBar'
-import { getTriples } from "../controller/ControlbarController.ts";
+
 
 interface ControlBarProps {
-    onButtonClick: () => void;
+    onClickTriples: () => void;
+    onClickCanvas: () => void;
 }
 
-export default function ControlBar({onButtonClick} : ControlBarProps) {
+export default function ControlBar({onClickTriples, onClickCanvas} : ControlBarProps) {
 
     return(
         <>
@@ -17,8 +18,8 @@ export default function ControlBar({onButtonClick} : ControlBarProps) {
                     <div className={"buttons"}>
                         <button onClick={ () => {
                             eAEFSplitter();
-                            onButtonClick();
-                            console.log(getTriples());
+                            onClickTriples();
+                            onClickCanvas();
                         }}>Play</button>
                         <button>Back</button>
                         <button>Beginning</button>
