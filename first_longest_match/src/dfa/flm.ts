@@ -143,7 +143,7 @@ export function runFlmAnalysis(dfa: DfaDefinition, input: string): FlmAnalysisRe
     let i = 0; // aktueller Lesekopf (Index in input)
 
     // candidateToken : wenn wir bereits einen akzeptierenden Zustand gesehen haben
-    //   // candidateToken.endIndex ist die Position nach dem letzten Zeichen des Kandidaten
+    // candidateToken.endIndex ist die Position nach dem letzten Zeichen des Kandidaten
     let candidateToken: { tokenId: TokenId; endIndex: number } | null = null;
 
     // Hilfsfunktionen zum Protokollieren eines Schritts
