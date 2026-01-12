@@ -1,5 +1,5 @@
-import { eAEFSplitter } from './ControlBar'
-
+import { eAEFSplitter, flmInputDowncast } from './ControlBar'
+import { goForward } from '../controller/ControlbarController'
 
 interface ControlBarProps {
     onClickTriples: () => void;
@@ -16,11 +16,17 @@ export default function ControlBar({onClickTriples, onClickCanvas} : ControlBarP
                 </label>
                 <div className={"control-panel"}>
                     <div className={"buttons"}>
+                        <input type={"search"} placeholder={"Eingabewort eingeben..."} id={"dsl-searchbar"} />
                         <button onClick={ () => {
                             eAEFSplitter();
+                            flmInputDowncast();
                             onClickTriples();
-                            onClickCanvas();
+                            // onClickCanvas();
                         }}>Play</button>
+                        <button onClick={ () => {
+                            goForward();
+                            onClickTriples();
+                        }}>forth</button>
                         <button>Back</button>
                         <button>Beginning</button>
                         <button>End</button>

@@ -34,7 +34,7 @@
 .quarter-4 {
   width: 19vw;
   position: absolute;
-  top: 31vh;
+  top: 51vh;
   left: 80.5vw;
 }
 
@@ -57,12 +57,17 @@
   resize: none;
 }
 
+.control-panel #dsl-searchbar {
+  width: 357px;
+}
+
 .control-panel .legende {
   width: 3%;
 }
 
 .console-log textarea {
   width: 95%;
+  max-height: 40vh;
   resize: none;
 }
 

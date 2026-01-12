@@ -7,7 +7,7 @@ export function useTable() {
 
     const  fillRows = () => {
         const newTriples : GuiTriple[] = getTriples();
-        setRows(newTriples);
+        setRows([...newTriples]);  // [...] -> die 3 Punkte erzwingen, dass React eine Kopie des Arrays erstellt, wodurch finally das rerendering erzwungen wird.
     }
 
     return [rows, fillRows] as const;

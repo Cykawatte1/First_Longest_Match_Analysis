@@ -44,8 +44,6 @@ type Application = {
     futureStack : GuiTriple[]
 };
 
-
-
 const instance : Application = {
     input : null,
     dfa : null,
