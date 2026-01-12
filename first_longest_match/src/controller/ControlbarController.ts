@@ -5,6 +5,10 @@ import {applicationReset, getApplicationFutureTriples, type GuiTriple} from "../
 import {runFLM, setDSLElement, translateDFA, getApplicationGuiTriples,
     getApplicationAutomata, moveApplicationForward, moveApplicationBackwards} from "../logik/Application.ts";
 
+/**
+ * Controller als Vermittler zwischen View/Nutzereingabe und der Logik.
+ * Inputs auf der View -> Controller ruft Application auf.
+ */
 
 //Funktion um die eAEF DSL an die Logik zu senden
 //Eingabe: Die DSL aufgeteilt in ihre einzelteile als Array
