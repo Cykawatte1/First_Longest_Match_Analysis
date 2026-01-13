@@ -28,8 +28,9 @@ export function useEdges() {
         []
     );
 
-
-
+    /**
+     * Hauptfunktion um die Edges auf dem Canvas zu zeichnen
+     */
     const fillEdges = () => {
         const dfaData : DfaDefinition = getBacktrackAutomata();
 

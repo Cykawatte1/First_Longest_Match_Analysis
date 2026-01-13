@@ -81,3 +81,14 @@
   background-color: #ffffff !important;
   border-bottom: 1px solid #eee !important;
 }
+
+.triples-tokens {
+  overflow-y: auto;
+  max-height: 400px;
+}
+
+.triples-tokens thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}

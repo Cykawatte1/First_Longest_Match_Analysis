@@ -26,8 +26,6 @@ export function flmAnalysis(input : string) : void {
 //nochmal getTriples zum update aufzurufen, da man auf das selbe (nun geupdatete)
 //Array zeigt ala Java
 export function getTriples() : GuiTriple[] {
-    console.log("triples:")
-    console.log(getApplicationGuiTriples())
     return getApplicationGuiTriples();
 }
 

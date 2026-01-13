@@ -204,7 +204,7 @@ export function moveApplicationForward() : void {
     }
 }
 
-export function moveApplicationBackwards() : void {} {
+export function moveApplicationBackwards() : void {
     if (instance.guiStack.length <= 1) {
         logToConsole("ERROR: Always have atleast one Triple in automata.")
     } else {

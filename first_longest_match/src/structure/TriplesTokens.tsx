@@ -25,8 +25,8 @@ export default function TriplesTokens({tableData} : TriplesTokensProps) {
                         </thead>
                         <tbody>
                             {tableData.map((row : GuiTriple, index : number) => (
-                                <tr>
-                                    <th scope={"row"}>{index++}</th>
+                                <tr key={`${row.mode}-${row.readingTape}-${index}`}>
+                                    <th scope={"row"}>{index + 1}</th>
                                     <td>{row.mode}</td>
                                     <td>{row.readingTape}</td>
                                     <td>{row.output}</td>
