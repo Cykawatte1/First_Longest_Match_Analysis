@@ -90,7 +90,7 @@ export default function Canvas({canvasNodes, canvasEdges, onNodesChange, onEdges
             <label>
                 <h1>Canvas:</h1>
             </label>
-            <div className="canvas" style={{ width: '80%', height: '95%', border: '1px solid #ccc' }}>
+            <div className="canvas" style={{ width: '82%', height: '95%', border: '1px solid #ccc' }}>
                 <ReactFlow
                     nodes={canvasNodes}
                     edges={canvasEdges}

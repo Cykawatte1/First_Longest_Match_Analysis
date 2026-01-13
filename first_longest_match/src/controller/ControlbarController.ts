@@ -30,6 +30,8 @@ export function getTriples() : GuiTriple[] {
 }
 
 export function getBacktrackAutomata() : DfaDefinition {
+    console.log("Backtrack Automata:");
+    console.log(getApplicationAutomata());
     return getApplicationAutomata();
 }
 

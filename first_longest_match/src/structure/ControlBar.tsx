@@ -1,5 +1,5 @@
 import { eAEFSplitter, flmInputDowncast } from './ControlBar'
-import { goForward } from '../controller/ControlbarController'
+import { goForward, getBacktrackAutomata } from '../controller/ControlbarController'
 
 interface ControlBarProps {
     onClickTriples: () => void;
@@ -21,7 +21,7 @@ export default function ControlBar({onClickTriples, onClickCanvas} : ControlBarP
                             eAEFSplitter();
                             flmInputDowncast();
                             onClickTriples();
-                            // onClickCanvas();
+                            onClickCanvas();
                         }}>Play</button>
                         <button onClick={ () => {
                             goForward();
@@ -40,8 +40,8 @@ export default function ControlBar({onClickTriples, onClickCanvas} : ControlBarP
                     <div className={"legende"}>
                         <h2>Legende:</h2>
                         <ul>
-                            <li>Beispiel 1</li>
-                            <li>Beispiel 2</li>
+                            <li>Startzustand: Gelb</li>
+                            <li>Akzeptierender_Zustand: Rot</li>
                             <li>Beispiel 3</li>
                         </ul>
                     </div>

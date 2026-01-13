@@ -48,6 +48,5 @@ export function useEdges() {
         });
         setEdges(newEdges);
     }
-    console.log(edges)
     return [edges, fillEdges, onEdgesChange] as const;
 }

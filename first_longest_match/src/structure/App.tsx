@@ -18,7 +18,7 @@ export default function App() {
 
     const fillCanvas = () => {
         fillNodes();
-        fillEdges();
+        // fillEdges();
     }
 
     // Beim Start der App einmalig subscriben
