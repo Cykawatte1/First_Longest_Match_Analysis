@@ -4,7 +4,7 @@ import TriplesTokens from './TriplesTokens.tsx'
 import ControlBar from "./ControlBar.tsx";
 import Console from "./Console.tsx";
 import { subscribeToLogs } from "../logik/Application.ts";
-import {useTable} from "./useTable.ts"; // Importieren
+import {useTable} from "./useTable.ts";
 import {useEdges} from "./useEdges.ts";
 import {useNodes} from "./useNodes.ts";
 
@@ -18,7 +18,7 @@ export default function App() {
 
     const fillCanvas = () => {
         fillNodes();
-        // fillEdges();
+        fillEdges();
     }
 
     // Beim Start der App einmalig subscriben

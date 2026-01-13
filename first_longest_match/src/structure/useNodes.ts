@@ -113,7 +113,9 @@ export function useNodes() {
         const startStateNode: node = drawStartState(dfaData.startState, positionCounter);
         const finalStateNodes: node[] = drawFinalStates(dfaData.acceptingStates, positionCounter);
 
-        let newNodes: node[] = dfaData.states.filter(state => state !== startStateNode.id && !finalStateNodes.map(node => node.id).includes(state)).map((state: string): node => ({
+        let newNodes: node[] = dfaData.states
+            .filter(state => state !== startStateNode.id && !finalStateNodes.map(node => node.id).includes(state)) //filtert nach Nodes die weder Anfangszustand, noch akzeptierender Zustand sind
+            .map((state: string): node => ({
             id: state,
                 position: computePosition(positionCounter),
                 data: {label: state},
