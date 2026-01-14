@@ -161,8 +161,10 @@ export function translateFLMAnalysis(input : FlmAnalysisResult, wordInput : stri
                 break;
             }
             case "normal-nonproductive" : {
-                //ab hier direkt die Ausgabe benutzen
-                //hier möglicherweise für die Ausgabe die Regel beifügen?
+                input.tokens.push({
+                    lexeme : "",
+                    tokenId : "lexerr"
+                });
                 break;
             }
             case "lookahead-productive-nonfinal" : {
@@ -185,7 +187,7 @@ export function translateFLMAnalysis(input : FlmAnalysisResult, wordInput : stri
                 });
                 break;
             }
-            case "lookahead-backtrack-output" : { //bemerke obwohl keine zeichen konsumiert wird, wird trotzdem der
+            case "lookahead-backtrack-output" : { //bemerke obwohl kein zeichen konsumiert wird, wird trotzdem der
                 curTrailingInput = "";            //input index um 1 nach vorne geschoben bei dieser regel
                 curOutput = curOutput + internalTriple.outputSymbol;
                 shownTriples.push({
@@ -197,11 +199,14 @@ export function translateFLMAnalysis(input : FlmAnalysisResult, wordInput : stri
                 break;
             }
             case "eoi-no-final" : {
-                //Ausgabe, ähnlich zu fall normal-nonproductive
+                input.tokens.push({
+                    lexeme : "",
+                    tokenId : "lexerr" //wird nicht automatisch als TokenInstance abgelegt und muss somit manuell hinzugefügt werden
+                });
                 break;
             }
             case "eoi-output-final" : {
-                //-||-
+                //prinzipiell irrelevant
                 break;
             }
             case "eoi-output-candidate" : {
@@ -209,7 +214,7 @@ export function translateFLMAnalysis(input : FlmAnalysisResult, wordInput : stri
                 curOutput = curOutput + internalTriple.outputSymbol;
                 shownTriples.push({
                     mode : "N",
-                    readingTape : "*" + instance.dfa?.startState + "*" + wordInput.slice(internalTriple.inputPosition + 1, wordInput.length),
+                    readingTape : "*" + instance.dfa?.startState + "*" + wordInput.slice(internalTriple.inputPosition, wordInput.length),
                     output : curOutput,
                     rule : internalTriple.ruleId
                 });
@@ -259,6 +264,15 @@ export function getApplicationAutomata() : DfaDefinition {
     return instance.dfa as DfaDefinition;
 }
 
+export function getApplicationFinalOutput() : string | null {
+    if (instance.result === null)
+        return null;
+
+    let output : string = "";
+    for (const s of instance.result.tokens)
+        output = output + s;
+    return output;
+}
 /**
  * Setzt die Anwendung auf den Startzustand zurück.
  */
@@ -268,4 +282,11 @@ export function applicationReset() : void {
     instance.result = null;
     instance.guiStack = [];
     instance.futureStack =[];
+}
+
+export function applicationClearInput() : void {
+    instance.input = null;
+    instance.result = null;
+    instance.guiStack = [];
+    instance.futureStack = [];
 }

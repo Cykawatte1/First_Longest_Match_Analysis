@@ -1,7 +1,12 @@
 import "../structure/ControlBar.ts";
 import type {dslElement} from "../structure/ControlBar.ts";
 import type {DfaDefinition} from "../dfa/dfaTypes.ts";
-import {applicationReset, getApplicationFutureTriples, type GuiTriple} from "../logik/Application.ts";
+import {
+    applicationReset,
+    getApplicationFinalOutput,
+    getApplicationFutureTriples,
+    type GuiTriple
+} from "../logik/Application.ts";
 import {runFLM, setDSLElement, translateDFA, getApplicationGuiTriples,
     getApplicationAutomata, moveApplicationForward, moveApplicationBackwards} from "../logik/Application.ts";
 
@@ -29,6 +34,13 @@ export function flmAnalysis(input : string) : void {
 //Array zeigt ala Java
 export function getTriples() : GuiTriple[] {
     return getApplicationGuiTriples();
+}
+
+/**
+ * Gibt den finalOutput einer Analyse zurück. Falls es keine Analyse gab, wird null zurückgegeben.
+ */
+export function getFinalOutput() : string | null {
+    return getApplicationFinalOutput();
 }
 
 export function getBacktrackAutomata() : DfaDefinition {
