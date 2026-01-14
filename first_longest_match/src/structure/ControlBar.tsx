@@ -1,5 +1,5 @@
 import { eAEFSplitter, flmInputDowncast } from './ControlBar'
-import { goForward, goBackward, getBacktrackAutomata } from '../controller/ControlbarController'
+import { goForward, goBackward, goToBeginning, goToEnd, getBacktrackAutomata } from '../controller/ControlbarController'
 
 interface ControlBarProps {
     onClickTriples: () => void;
@@ -31,8 +31,14 @@ export default function ControlBar({onClickTriples, onClickCanvas} : ControlBarP
                             goBackward();
                             onClickTriples();
                         }}>Back</button>
-                        <button>Beginning</button>
-                        <button>End</button>
+                        <button onClick={ () => {
+                            goToBeginning();
+                            onClickTriples();
+                        }}>Beginning</button>
+                        <button onClick={ () => {
+                            goToEnd();
+                            onClickTriples();
+                        }}>End</button>
                         <button>Auto-Play</button>
                         <button>Reset</button>
                         <button>Import</button>
