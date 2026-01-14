@@ -57,6 +57,7 @@ export function useEdges() {
                 source: source,
                 target: target,
                 label: inputWords.join(', '), // Symbole mit Komma trennen: "a, b"
+                type: 'straight',
                 markerEnd: {
                     type: MarkerType.ArrowClosed,
                     width: 20,

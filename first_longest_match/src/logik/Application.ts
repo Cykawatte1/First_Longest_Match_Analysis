@@ -236,6 +236,22 @@ export function moveApplicationForward() : void {
         logToConsole("ERROR: No more Triples left, automata is already done.");
     } else {
         instance.guiStack.push(instance.futureStack.pop() as GuiTriple)
+
+        // Falls das gerade gepushte Element das letzte war:
+        if (instance.futureStack.length === 0) {
+            printFinalOutput();
+        }
+    }
+
+}
+
+/**
+ * Hilfsmethode für moveApplicationForward() um das FinalOutput auf der Console auszugeben
+ */
+function printFinalOutput() {
+    const finalResult = instance.result;
+    if (finalResult && finalResult.success) {
+        logToConsole("FINAL OUTPUT: " + getApplicationFinalOutput());
     }
 }
 
@@ -243,7 +259,7 @@ export function moveApplicationForward() : void {
  * Geht einen Schritt zurück: Nimmt Element vom GUI-Stack und packt es zurück auf den Future-Stack.
  * Verhindert, dass der allererste Schritt (Startzustand) entfernt wird.
  */
-export function moveApplicationBackwards() : void {} {
+export function moveApplicationBackwards() : void {
     if (instance.guiStack.length <= 1) {
         logToConsole("ERROR: Always have atleast one Triple in automata.")
     } else {
