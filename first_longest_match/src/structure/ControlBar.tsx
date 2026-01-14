@@ -44,7 +44,7 @@ export default function ControlBar({onClickTriples, onClickCanvas} : ControlBarP
                         <h2>Legende:</h2>
                         <ul>
                             <li>Startzustand: Gelb</li>
-                            <li>Akzeptierender_Zustand: Rot</li>
+                            <li>Beispiel 2</li>
                             <li>Beispiel 3</li>
                         </ul>
                     </div>
