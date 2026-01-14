@@ -1,94 +1,95 @@
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+    color-scheme: light dark;
+    color: rgba(255, 255, 255, 0.87);
+    background-color: #242424;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 .main {
-  height: 100vh;
-  display: flex;
-  flex-wrap: wrap;
+    height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
 }
 
 .quarter-1 {
-  width: 80vw;
-  min-height: 60vh;
+    width: 80vw;
+    min-height: 60vh;
 }
 
 .quarter-2 {
-  width: 19vw;
-  max-height: 30vh;
+    width: 18vw;
+    max-height: 30vh;
 }
 
 .quarter-3 {
-  width: 80vw;
+    width: 80vw;
 }
 
 .quarter-4 {
-  width: 19vw;
-  position: absolute;
-  top: 51vh;
-  left: 80.5vw;
+    width: 19vw;
+    position: absolute;
+    top: 51vh;
+    left: 80.5vw;
+    margin-top: 13vh;
 }
 
 .control-panel {
-  display: flex;
-  flex-wrap: wrap;
+    display: flex;
+    flex-wrap: wrap;
 }
 
 .control-panel .buttons {
-  width: 100%;
+    width: 100%;
 }
 
 .control-panel .buttons button {
-  width: 90px;
+    width: 90px;
 }
 
 .control-panel textarea {
-  width: 52%;
-  margin-right: 5%;
-  resize: none;
+    width: 52%;
+    margin-right: 5%;
+    resize: none;
 }
 
 .control-panel #dsl-searchbar {
-  width: 357px;
+    width: 357px;
 }
 
 .control-panel .legende {
-  width: 5%;
+    width: 5%;
 }
 
 .console-log textarea {
-  width: 95%;
-  max-height: 40vh;
-  resize: none;
+    width: 95%;
+    max-height: 40vh;
+    resize: none;
 }
 
 /* Macht die Icons in den Controls sichtbar */
 .react-flow__controls button svg {
-  fill: #333 !important; /* Dunkle Icons für hellen Button-Hintergrund */
+    fill: #333 !important; /* Dunkle Icons für hellen Button-Hintergrund */
 }
 
 /* Optional: Falls du die Buttons selbst dunkel haben willst */
 .react-flow__controls button {
-  background-color: #ffffff !important;
-  border-bottom: 1px solid #eee !important;
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #eee !important;
 }
 
 .triples-tokens {
-  overflow-y: auto;
-  max-height: 400px;
+    overflow-y: auto;
+    max-height: 400px;
 }
 
 .triples-tokens thead th {
-  position: sticky;
-  top: 0;
-  z-index: 1;
+    position: sticky;
+    top: 0;
+    z-index: 1;
 }
