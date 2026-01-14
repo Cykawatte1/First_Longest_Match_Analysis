@@ -1,5 +1,5 @@
 import './ControlBar.ts';
-import { eAEFDowncast } from "../controller/ControlbarController.ts";
+import { eAEFDowncast, flmAnalysis } from "../controller/ControlbarController.ts";
 
 export interface dslElement {
     name: string | null,
@@ -8,7 +8,8 @@ export interface dslElement {
     finals: string[][] //Schreibweise string[][] sagt, finals ist ein Array, in dem String Arrays gespeichert werden sollen
 }
 
-export function eAEFSplitter() {
+
+export function eAEFSplitter() : void {
     const dslElement = document.getElementById("dsl-textarea") as HTMLTextAreaElement;
     const dsl : string = dslElement.value;
 
@@ -56,3 +57,7 @@ export function eAEFSplitter() {
 }
 
 
+export function flmInputDowncast(input: string): void {
+    const flmInput = document.getElementById("dsl-searchbar") as HTMLInputElement;
+    flmAnalysis(flmInput.value);
+}

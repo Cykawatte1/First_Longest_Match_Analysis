@@ -34,7 +34,7 @@
 .quarter-4 {
   width: 19vw;
   position: absolute;
-  top: 31vh;
+  top: 51vh;
   left: 80.5vw;
 }
 
@@ -57,11 +57,38 @@
   resize: none;
 }
 
+.control-panel #dsl-searchbar {
+  width: 357px;
+}
+
 .control-panel .legende {
-  width: 3%;
+  width: 5%;
 }
 
 .console-log textarea {
   width: 95%;
+  max-height: 40vh;
   resize: none;
+}
+
+/* Macht die Icons in den Controls sichtbar */
+.react-flow__controls button svg {
+  fill: #333 !important; /* Dunkle Icons für hellen Button-Hintergrund */
+}
+
+/* Optional: Falls du die Buttons selbst dunkel haben willst */
+.react-flow__controls button {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #eee !important;
+}
+
+.triples-tokens {
+  overflow-y: auto;
+  max-height: 400px;
+}
+
+.triples-tokens thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
 }

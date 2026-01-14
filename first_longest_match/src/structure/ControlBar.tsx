@@ -1,17 +1,36 @@
-import { eAEFSplitter } from './ControlBar'
+import { eAEFSplitter, flmInputDowncast } from './ControlBar'
+import { goForward, goBackward, getBacktrackAutomata } from '../controller/ControlbarController'
 
-export default function ControlBar() {
+interface ControlBarProps {
+    onClickTriples: () => void;
+    onClickCanvas: () => void;
+}
+
+export default function ControlBar({onClickTriples, onClickCanvas} : ControlBarProps) {
 
     return(
         <>
             <div className={"quarter-3"}>
                 <label>
-                    <h1>Control Panel:</h1>
+                    <h1>&nbsp;</h1> {/*<h1>Control Panel:</h1>*/}
                 </label>
                 <div className={"control-panel"}>
                     <div className={"buttons"}>
-                        <button onClick={eAEFSplitter}>Play</button>
-                        <button>Back</button>
+                        <input type={"search"} placeholder={"Eingabewort eingeben..."} id={"dsl-searchbar"} />
+                        <button onClick={ () => {
+                            eAEFSplitter();
+                            flmInputDowncast();
+                            onClickTriples();
+                            onClickCanvas();
+                        }}>Play</button>
+                        <button onClick={ () => {
+                            goForward();
+                            onClickTriples();
+                        }}>forth</button>
+                        <button onClick={ () => {
+                            goBackward();
+                            onClickTriples();
+                        }}>Back</button>
                         <button>Beginning</button>
                         <button>End</button>
                         <button>Auto-Play</button>
@@ -24,7 +43,7 @@ export default function ControlBar() {
                     <div className={"legende"}>
                         <h2>Legende:</h2>
                         <ul>
-                            <li>Beispiel 1</li>
+                            <li>Startzustand: Gelb</li>
                             <li>Beispiel 2</li>
                             <li>Beispiel 3</li>
                         </ul>

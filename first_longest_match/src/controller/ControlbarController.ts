@@ -15,9 +15,11 @@ import {runFLM, setDSLElement, translateDFA, getApplicationGuiTriples,
  * Inputs auf der View -> Controller ruft Application auf.
  */
 
-//Funktion um die eAEF DSL an die Logik zu senden
-//Eingabe: Die DSL aufgeteilt in ihre einzelteile als Array
-//die Funktionen der Logik, die die gespaltenen String Elemente annehmen müssen noch definiert werden
+/**
+ * Methode um die eAEF DSL an die Logik zu senden
+ * @param dsl Die DSL aufgeteilt in ihre einzelteile als Array
+ * die Funktionen der Logik, die die gespaltenen String Elemente annehmen, müssen noch definiert werden!
+ */
 export function eAEFDowncast(dsl : dslElement) : void {
     setDSLElement(dsl);
     translateDFA();
@@ -46,7 +48,6 @@ export function getFinalOutput() : string | null {
 export function getBacktrackAutomata() : DfaDefinition {
     return getApplicationAutomata();
 }
-
 
 export function goForward() : void {
     moveApplicationForward();

@@ -18,11 +18,11 @@ export type TokenId = string; // Token-IDs (z.B. "S1", "S2", ...)
  * Zusätzlich: finalTokens -> Token-ID + Priorität pro akzeptierendem Zustand
  */
 export interface DfaDefinition {
-    states: StateId[];    // Menge aller Zustände
-    alphabet: string[];   // Menge aller Symbole (nur einzelne Zeichen)
-    transitions: Record<StateId, Record<string, StateId>>;  //Übergangsfunktion
-    startState: StateId;
-    acceptingStates: StateId[];
+    states: StateId[];    // Menge aller Zustände (Nodes)
+    alphabet: string[];   // Menge aller Symbole (nur einzelne Zeichen) (Eingabeworte)
+    transitions: Record<StateId, Record<string, StateId>>;  //Übergangsfunktion (Edges)
+    startState: StateId;  // Der Startzustand
+    acceptingStates: StateId[]; // Menge aller akzeptierenden Zustände
     finalTokens: Record<StateId, { tokenId: TokenId; priority: number } | undefined>; // Jeder akzeptierende Zustand kann (muss aber nicht) ein Token erzeugen. priority ist relevant, wenn mehrere Finalzustände konkurrieren.
     golfAutomataMachine? : any //nachträglich hinzugefügt um über den Rückverweis zum golf-Autom. zu verfügen
     // möglicherweise konkreten Typen erforschen in automata-golf
