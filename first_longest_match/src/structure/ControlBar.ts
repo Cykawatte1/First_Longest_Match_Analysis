@@ -44,8 +44,11 @@ export function eAEFSplitter() : void {
         }
         match = line.match(finalRegex);
         if (match) {
-            const finals : string[] = match[1].replace(/^"|"$/g, "").split(/""|"\s+"/);
+            const cleanLine = match[1].trim().replace(/^"|"$/g, "");
+            const finals : string[] = cleanLine.split(/"\s+"/);
             result.finals.push(finals);
+            console.log("result finals:")
+            console.log(result.finals)
             continue;
         }
         if (!line.startsWith('#')) {
