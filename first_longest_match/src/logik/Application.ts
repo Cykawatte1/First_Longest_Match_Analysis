@@ -137,7 +137,6 @@ export function translateFLMAnalysis(input : FlmAnalysisResult, wordInput : stri
     ];
     const internalTriples : AnalysisTriple[] = input.triples;
 
-
     for (const internalTriple of internalTriples) {
         // Logik zur String-Erstellung je nach Regel-Typ
         // (Baut den String "*Zustand*Restwort" zusammen)
@@ -286,7 +285,7 @@ export function getApplicationFinalOutput() : string | null {
 
     let output : string = "";
     for (const s of instance.result.tokens)
-        output = output + s;
+        output = output + s.tokenId;
     return output;
 }
 /**
