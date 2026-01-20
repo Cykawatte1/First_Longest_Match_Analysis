@@ -60,7 +60,7 @@ export function eAEFSplitter() : void {
 }
 
 
-export function flmInputDowncast(input: string): void {
+export function flmInputDowncast(): void {
     const flmInput = document.getElementById("dsl-searchbar") as HTMLInputElement;
     flmAnalysis(flmInput.value);
 }

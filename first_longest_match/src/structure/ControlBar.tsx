@@ -1,5 +1,5 @@
 import { eAEFSplitter, flmInputDowncast } from './ControlBar'
-import { goForward, goBackward, goToBeginning, goToEnd, getBacktrackAutomata } from '../controller/ControlbarController'
+import { goForward, goBackward, goToBeginning, goToEnd } from '../controller/ControlbarController'
 
 interface ControlBarProps {
     onClickTriples: () => void;
