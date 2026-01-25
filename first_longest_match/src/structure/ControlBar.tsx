@@ -1,5 +1,5 @@
-import { eAEFSplitter, flmInputDowncast } from './ControlBar'
-import { goForward, goBackward, goToBeginning, goToEnd } from '../controller/ControlbarController'
+import {eAEFSplitter, flmInputDowncast, clearTextarea, clearInputfield} from './ControlBar'
+import { goForward, goBackward, goToBeginning, goToEnd, reset } from '../controller/ControlbarController'
 
 interface ControlBarProps {
     onClickTriples: () => void;
@@ -40,7 +40,13 @@ export default function ControlBar({onClickTriples, onClickCanvas} : ControlBarP
                             onClickTriples();
                         }}>End</button>
                         <button>Auto-Play</button>
-                        <button>Reset</button>
+                        <button onClick={ () => {
+                            reset();
+                            clearTextarea();
+                            clearInputfield();
+                            onClickTriples();
+                            onClickCanvas();
+                        }}>Reset</button>
                         <button>Import</button>
                         <button>Export DSL</button>
                         <button>Export JSON</button>
@@ -49,9 +55,8 @@ export default function ControlBar({onClickTriples, onClickCanvas} : ControlBarP
                     <div className={"legende"}>
                         <h2>Legende:</h2>
                         <ul>
-                            <li>Startzustand: Gelb</li>
-                            <li>Beispiel 2</li>
-                            <li>Beispiel 3</li>
+                            <li>Startzustand: Gelb 🟨</li>
+                            <li>Akzeptierender Zustand: Doppelkreis</li>
                         </ul>
                     </div>
                 </div>

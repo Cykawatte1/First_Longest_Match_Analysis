@@ -64,3 +64,13 @@ export function flmInputDowncast(): void {
     const flmInput = document.getElementById("dsl-searchbar") as HTMLInputElement;
     flmAnalysis(flmInput.value);
 }
+
+export function clearTextarea() : void {
+    const dslElement = document.getElementById("dsl-textarea") as HTMLTextAreaElement;
+    dslElement.value = "";
+}
+
+export function clearInputfield() : void {
+    const searchbarElement = document.getElementById("dsl-searchbar") as HTMLTextAreaElement;
+    searchbarElement.value = "";
+}

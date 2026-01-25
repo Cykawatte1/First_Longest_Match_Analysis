@@ -63,7 +63,8 @@
 }
 
 .control-panel .legende {
-    width: 5%;
+    margin-top: 4vh;
+    width: 20vw;
 }
 
 .console-log textarea {
